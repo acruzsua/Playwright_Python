@@ -1,0 +1,34 @@
+trigger: none
+pr: none
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.11'
+
+  - script: |
+      python -m pip install --upgrade pip
+      pip install -r requirements.txt
+    displayName: Install dependencies
+
+  - script: python -m playwright install --with-deps chromium
+    displayName: Install Playwright browsers
+
+  - script: python -m pytest -m smoke --junitxml=reports/junit.xml
+    displayName: Run pytest
+
+  - task: PublishTestResults@2
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: 'reports/junit.xml'
+      testRunTitle: 'Playwright Python Tests'
+    condition: succeededOrFailed()
+
+  - task: PublishBuildArtifacts@1
+    inputs:
+      PathtoPublish: 'reports'
+      ArtifactName: 'playwright-python-reports'
+    condition: succeededOrFailed()

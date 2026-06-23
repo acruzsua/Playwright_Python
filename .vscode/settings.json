@@ -1,0 +1,19 @@
+{
+    "python-envs.pythonProjects": [
+        {
+            "path": ".",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:pip"
+        }
+    ],
+    "cucumber.features": [
+        "features/**/*.feature"
+    ],
+    "cucumber.steps": [
+        "features/steps/**/*.py"
+    ],
+    "python.analysis.extraPaths": [
+        "src",
+        "tests"
+    ]
+}
